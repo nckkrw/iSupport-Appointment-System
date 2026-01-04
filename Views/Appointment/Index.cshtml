@@ -1,0 +1,40 @@
+﻿@{
+    ViewData["Title"] = "Home";
+}
+
+<h2 class="mb-4 text-center text-primary">Welcome to the Clinic Appointment System</h2>
+
+<div class="row">
+    <!-- Book Appointment Card -->
+    <div class="col-md-4 mb-3">
+        <div class="card text-center h-100 shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title text-primary">Book Appointment</h5>
+                <p class="card-text">Schedule your next check-up quickly and easily.</p>
+                <a href="/Appointment/Create" class="btn btn-primary">Book Now</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- My Appointments Card -->
+    <div class="col-md-4 mb-3">
+        <div class="card text-center h-100 shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title text-primary">My Appointments</h5>
+                <p class="card-text">View and manage your scheduled appointments.</p>
+                <a href="/Appointment/List" class="btn btn-primary">View Appointments</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact Doctor Card -->
+    <div class="col-md-4 mb-3">
+        <div class="card text-center h-100 shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title text-primary">Contact Clinic</h5>
+                <p class="card-text">Get in touch directly with the doctor for questions.</p>
+                <a href="/Home/Contact" class="btn btn-primary">Contact Now</a>
+            </div>
+        </div>
+    </div>
+</div>

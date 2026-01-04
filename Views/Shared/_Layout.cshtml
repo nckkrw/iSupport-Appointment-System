@@ -1,0 +1,127 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - iSupport Appointment System</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <style>
+        /* 1. THE STICKY FOOTER FIX */
+        html, body {
+            height: 100%; /* Required to allow the body to fill the screen */
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #f0f4f8; /* Light cool grey-blue */
+            color: #2c3e50;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* 2. THE CONTENT STRETCH */
+        main {
+            flex: 1 0 auto; /* This pushes the footer down */
+        }
+
+        /* 3. COOL BLUE STYLING */
+        .navbar-custom {
+            background: linear-gradient(90deg, #9cc9f0 0%, #b3d9ff 100%);
+            flex-shrink: 0;
+        }
+
+            .navbar-custom .navbar-brand {
+                font-weight: 700;
+                color: #1a4a7a !important;
+            }
+
+            .navbar-custom .nav-link {
+                color: #2c3e50 !important;
+                transition: all 0.2s ease;
+            }
+
+                .navbar-custom .nav-link:hover {
+                    color: #007bff !important;
+                    transform: translateY(-1px);
+                }
+
+                .navbar-custom .nav-link.active {
+                    font-weight: bold;
+                    color: #1a4a7a !important;
+                    border-bottom: 2px solid #1a4a7a;
+                }
+
+        .btn-primary {
+            background-color: #4A90E2;
+            border-color: #4A90E2;
+        }
+
+            .btn-primary:hover {
+                background-color: #357ABD;
+                border-color: #357ABD;
+            }
+
+        /* 4. FOOTER PINNED TO BOTTOM */
+        footer {
+            background-color: #ffffff;
+            color: #7f8c8d;
+            flex-shrink: 0; /* Ensures footer height stays consistent */
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-sm navbar-custom navbar-light sticky-top shadow-sm">
+            <div class="container-fluid">
+                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">
+                    iSupport Appointment System
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+                    <ul class="navbar-nav flex-grow-1">
+                        <li class="nav-item">
+                            <a class="nav-link pb-1 @((ViewData["Title"]?.ToString() == "Home") ? "active" : "")"
+                               asp-area="" asp-controller="Home" asp-action="Index">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link pb-1 @((ViewData["Title"]?.ToString() == "Book Appointment") ? "active" : "")"
+                               asp-area="" asp-controller="Appointment" asp-action="Create">Book Appointment</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link pb-1 @((ViewData["Title"]?.ToString() == "My Appointments") ? "active" : "")"
+                               asp-area="" asp-controller="Appointment" asp-action="List">My Appointments</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link pb-1 @((ViewData["Title"]?.ToString() == "Contact Clinic") ? "active" : "")"
+                               asp-area="" asp-controller="Home" asp-action="Contact">Contact Clinic</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main role="main">
+        <div class="container my-5">
+            @RenderBody()
+        </div>
+    </main>
+
+    <footer class="border-top py-4 mt-auto">
+        <div class="container text-center">
+            &copy; 2026 - <span class="fw-bold text-dark">iSupport Appointment System</span>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

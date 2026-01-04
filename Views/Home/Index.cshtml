@@ -1,0 +1,45 @@
+﻿@{
+    ViewData["Title"] = "Home";
+}
+
+<!-- Centered Welcome Message -->
+<div class="d-flex flex-column align-items-center justify-content-center" style="min-height: 25vh;">
+    <h2 class="mb-4 page-header text-center">Welcome to iSupport Appointment System</h2>
+    <p class="text-center text-muted">Use the navigation above to book an appointment, view your appointments, or contact the clinic.</p>
+</div>
+
+<!-- Cards Section -->
+<div class="row justify-content-center mt-4">
+    <!-- Book Appointment Card -->
+    <div class="col-md-4 mb-3">
+        <div class="card text-center h-100 shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title text-primary">Book Appointment</h5>
+                <p class="card-text">Schedule your next check-up quickly and easily.</p>
+                <a href="/Appointment/Create" class="btn btn-dark w-100">Book Now</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- My Appointments Card -->
+    <div class="col-md-4 mb-3">
+        <div class="card text-center h-100 shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title text-primary">My Appointments</h5>
+                <p class="card-text">View your scheduled appointments and manage them.</p>
+                <a href="/Appointment/List" class="btn btn-dark w-100">View Appointments</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact Clinic Card -->
+    <div class="col-md-4 mb-3">
+        <div class="card text-center h-100 shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title text-primary">Contact Clinic</h5>
+                <p class="card-text">Need assistance? Get in touch with the clinic.</p>
+                <a href="/Home/Contact" class="btn btn-dark w-100">Contact Us</a>
+            </div>
+        </div>
+    </div>
+</div>
